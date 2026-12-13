@@ -2,3 +2,4 @@
 *.pdb
 *.elf
 *.map
+__pycache__/

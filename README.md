@@ -19,3 +19,11 @@ The mock exercises register selection, field boundaries, ready and timeout paths
 ## Validation evidence
 
 [Local build log](build.log). This revision has not been tested on physical hardware.
+
+### I²C fault handling
+
+The master write path checks bus error, arbitration loss, acknowledge failure and overrun before accepting a ready event. On failure it requests STOP only if SR2 still indicates master ownership. The API returns false on any of these faults or timeout. Reinitialize before retry. Register tests combine error flags with apparently ready bits and verify that a lost master does not request STOP.
+
+## Source checks
+
+Install Python 3.12 or later and a host GCC toolchain or Zig 0.14.1. Run `python verify.py` in this directory. The [GitHub workflow](.github/workflows/checks.yml) runs the same host checks. Hardware verification is separate.
