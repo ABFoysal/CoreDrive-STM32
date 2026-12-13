@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 426" font-family="Segoe UI, sans-serif">
+<rect width="800" height="426" fill="#f2f7fa"/>
+<g fill="#19374c"><rect x="270" y="80" width="260" height="266" rx="12"/>
+<text x="40" y="44" font-size="22" font-weight="bold">CoreDrive   /   Default pin assignments</text></g>
+<g fill="#fff" font-size="20" text-anchor="middle"><text x="400" y="160">STM32F103C8T6</text><text x="400" y="210" fill="#70e4cb">HSI · 8 MHz</text><text x="400" y="260">SysTick · 1 ms</text></g>
+<path d="M216 128h54m-54 86h54m-54 86h54m260 -172h54m-54 86h54m-54 86h54" stroke="#00876e" stroke-width="3"/>
+<g fill="#19374c" font-size="18"><text x="36" y="133">PA4   ·   ADC1 IN4</text><text x="36" y="219">PA0   ·   TIM2 CH1</text><text x="36" y="305">PA9/10   ·   USART1</text>
+<text x="599" y="133">PA5–7   ·   SPI1</text><text x="599" y="219">PB6/7   ·   I2C1</text><text x="599" y="305">PA13/14   ·   SWD</text>
+<text x="36" y="390">3.3 V logic   /   Cortex-M3   /   64 KiB flash   /   20 KiB SRAM</text></g></svg>

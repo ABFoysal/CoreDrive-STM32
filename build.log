@@ -1,0 +1,4 @@
+   text	   data	    bss	    dec	    hex	filename
+    967	      0	      4	    971	    3cb	sensor.elf
+   text	   data	    bss	    dec	    hex	filename
+    846	      0	      4	    850	    352	loopback.elf
