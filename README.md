@@ -1,42 +1,42 @@
-# CoreDrive-STM32 · Bare-metal STM32 peripheral drivers
+# CoreDrive-STM32 · STM32 peripheral interfaces
 
-Two small applications demonstrate analog-to-PWM control and SPI loopback using direct register access.
+Two small applications illustrate how an analog input controls PWM and how an SPI loopback checks the serial data path.
 
-## Hardware and software
+**STM32F103C8T6 · Arm GNU · Embedded C**
 
-STM32F103C8T6, 8 MHz HSI, Arm GNU tools from STM32CubeIDE, PowerShell and a 3.3 V serial adapter.
+![Register-level signal paths for the two independent builds.](Images/signal-path.svg)
 
-## Working principle
-
-Startup initializes RAM and the time base. The sensor example maps PA4 to the duty of a 1 kHz output on PA0. The second application sends bytes through SPI1 and checks the return.
-
-## System design
-
-For loopback, jumper PA7 to PA6. Observe SCK on PA5 and read PA9 at 115200 8N1. I²C master writes use PB6 and PB7 with external pull-ups. See [interface limits](Hardware/interfaces.md).
+*Register-level signal paths for the two independent builds.*
 
 ## Results
 
-Both applications build independently. Register tests exercise ready flags, timeouts and arbitration loss, including a lost master that must release the bus.
+The linked program text occupies 967 bytes for the sensor example and 810 bytes for loopback. Host tests check peripheral selection, timeouts and the response to lost I²C arbitration.
 
-![STM32 peripheral pin assignments](Hardware/pinout.svg)
+![Default assignments on 3.3 V logic. Use an external jumper for loopback.](Hardware/pinout.svg)
 
-## Project files
+*Default assignments on 3.3 V logic. Use an external jumper for loopback.*
+
+## Key specifications
+
+| Parameter | Design basis |
+|---|---|
+| Clock | 8 MHz HSI, 1 ms time base |
+| Sensor example | PA4 ADC to PA0 PWM at 1 kHz |
+| SPI example | PA5 clock at 1 MHz, PA7 connected to PA6 |
+| Reporting | USART1 at 115200 baud |
+
+## Working principle
+
+The sensor example scales the ADC code into timer duty. Half-scale input should give roughly 50% duty. The loopback example compares transmitted and received bytes. The I²C write path checks fault flags before accepting ready status and requests STOP only while it owns the bus.
+
+## Engineering files
 
 [Driver API](Firmware/drivers.h) · [Bus code](Firmware/bus.c) · [Examples](Firmware/demo.c) · [Register tests](Tests/test.c) · [Build sizes](Results/build.log)
 
-## How to run
+[Build configuration](Firmware/build.ps1) · [Host tests](Tests/) · [interface limits](Hardware/interfaces.md)
 
-Host tests use Python 3.12 and GCC or Zig 0.14.1.
+[Reproduction instructions](Docs/reproduce.md) · [Automated checks](.github/workflows/checks.yml)
 
-```powershell
-python Tests/verify.py
-./Firmware/build.ps1
-```
+## Verification and limitations
 
-The build script looks under `C:/ST`. Select either sensor.hex or loopback.hex in Firmware for SWD programming.
-
-## Validation status and limitations
-
-The mock checks software decisions. Silicon side effects, bus timing and analog accuracy need measurements on the target.
-
-[Automated checks](.github/workflows/checks.yml) · [Tests](Tests/)
+Both ARM targets compile and the register mock tests pass. The figures are interface diagrams. ADC accuracy, waveform timing and electrical bus behavior still need a target board.
